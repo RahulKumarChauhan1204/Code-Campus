@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "JAVA_SLOW_IO": {
+      "rule_id": "JAVA_SLOW_IO",
+      "severity": "WARNING",
+      "title": "Efficient I/O (Scanner Detected)",
+      "description": "Using java.util.Scanner for reading large datasets often triggers Time Limit Exceeded (TLE) in competitive programming. Scanner has a small buffer (1KB) and parses inputs using heavy regex operations.",
+      "suggested_fix": "Use java.io.BufferedReader paired with java.util.StringTokenizer for fast text scanning.",
+      "example_bad": "Scanner sc = new Scanner(System.in);\nint n = sc.nextInt();",
+      "example_good": "BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\nStringTokenizer st = new StringTokenizer(br.readLine());\nint n = Integer.parseInt(st.nextToken());"
+    },
+    "JAVA_NESTED_LOOP_COMPLEXITY": {
+      "rule_id": "JAVA_NESTED_LOOP_COMPLEXITY",
+      "severity": "WARNING",
+      "title": "High Nesting Complexity (O(N^3) or Worse)",
+      "description": "Deeply nested loops suggest high time complexity. In competitive programming, N >= 10^3 with O(N^3) complexity will exceed typical 1-2 second limits (which require <= 10^8 operations).",
+      "suggested_fix": "Optimize your algorithm using HashMaps, prefix arrays, two-pointer techniques, or sorting to reduce complexity to O(N log N) or O(N).",
+      "example_bad": "for (int i=0; i<n; i++) {\n    for (int j=0; j<n; j++) {\n        for (int k=0; k<n; k++) { ... }\n    }\n}",
+      "example_good": "// Reduce loops using dynamic programming or precalculation"
+    },
+    "JAVA_STRING_CONCAT_LOOP": {
+      "rule_id": "JAVA_STRING_CONCAT_LOOP",
+      "severity": "ERROR",
+      "title": "String Concatenation inside Loop",
+      "description": "Using the '+' operator to concatenate Strings in a loop creates a new String object and copies the buffer on every iteration, leading to O(N^2) time complexity and memory overhead.",
+      "suggested_fix": "Instantiate a StringBuilder outside the loop and append strings within it.",
+      "example_bad": "String res = \"\";\nfor(int i=0; i<n; i++) {\n    res += arr[i];\n}",
+      "example_good": "StringBuilder sb = new StringBuilder();\nfor(int i=0; i<n; i++) {\n    sb.append(arr[i]);\n}\nString res = sb.toString();"
+    }
+  }
+}
